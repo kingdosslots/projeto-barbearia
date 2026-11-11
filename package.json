@@ -1,0 +1,9 @@
+{
+  "name": "crud-barbearia",
+  "version": "1.0.0",
+  "description": "Trabalho Final - CRUD em Node.js + mysql2 no banco Barbearia",
+  "main": "listar.js",
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  }
+}
