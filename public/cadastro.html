@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criar Conta | Barbearia Clássica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page" data-auth-mode="register">
+  <header class="auth-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="/" class="brand">
+        <span class="brand-icon">✂</span>
+        <span class="brand-text">
+          <span class="brand-name">Barbearia Clássica</span>
+          <span class="brand-sub">Navalha &amp; Estilo</span>
+        </span>
+      </a>
+      <a href="/" class="btn btn-outline btn-sm">← Voltar ao site</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Criar Conta</h1>
+      <p class="auth-sub">Escolha se deseja se cadastrar como Cliente ou como Barbeiro.</p>
+
+      <div class="profile-selector" id="profileSelector">
+        <button type="button" class="profile-option active" data-perfil="cliente">
+          <strong>Sou Cliente</strong>
+          <span>Quero marcar horários e cortes</span>
+        </button>
+        <button type="button" class="profile-option" data-perfil="barbeiro">
+          <strong>Sou Barbeiro</strong>
+          <span>Quero atender na barbearia</span>
+        </button>
+      </div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" placeholder="Ex.: Lucas Almeida" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" placeholder="seu@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="telefone">WhatsApp / Telefone *</label>
+          <input type="tel" id="telefone" placeholder="Ex.: 85988887777" required />
+        </div>
+
+        <div id="camposCliente">
+          <div class="form-group">
+            <label for="dataNascimento">Data de nascimento (opcional)</label>
+            <input type="date" id="dataNascimento" />
+          </div>
+          <div class="form-group">
+            <label for="observacoes">Preferências de corte (opcional)</label>
+            <input type="text" id="observacoes" placeholder="Ex.: Máquina 1 na lateral, alergia..." />
+          </div>
+        </div>
+
+        <div id="camposBarbeiro" class="hidden">
+          <div class="form-group">
+            <label for="cargo">Cargo na Barbearia *</label>
+            <input type="text" id="cargo" placeholder="Ex.: Barbeiro Pleno" value="Barbeiro" />
+          </div>
+          <div class="form-group">
+            <label for="especialidade">Especialidade</label>
+            <input type="text" id="especialidade" placeholder="Ex.: Degradê e Barboterapia" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha (mín. 4 caracteres) *</label>
+          <input type="password" id="senha" minlength="4" placeholder="Crie uma senha" required />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmarSenha">Confirmar senha *</label>
+          <input type="password" id="confirmarSenha" minlength="4" placeholder="Repita a senha" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btnSubmit" style="width:100%; margin-top:4px;">
+          Criar Conta e Entrar
+        </button>
+        <div id="authErro"></div>
+      </form>
+
+      <p style="margin-top: 20px; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+        Já possui uma conta? <a href="/login.html" style="color: var(--gold-hover); font-weight: 600;">Fazer login</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

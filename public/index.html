@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbearia Clássica | Tradição, Estilo e Agendamento Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <line x1="20" y1="4" x2="8.12" y2="15.88" />
+            <line x1="14.47" y1="14.48" x2="20" y2="20" />
+            <line x1="8.12" y1="8.12" x2="12" y2="12" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Barbearia Clássica</span>
+          <span class="brand-sub">Navalha &amp; Estilo</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#barbeiros">Barbeiros</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#acesso">Entrar / Cadastrar</a>
+      </nav>
+
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm">Entrar</a>
+        <a href="/cadastro.html" class="btn btn-primary btn-sm">Criar Conta</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">Agendamento Online</div>
+          <h1>Corte preciso, barba alinhada e <span>estilo em cada detalhe.</span></h1>
+          <p>
+            Crie sua conta como <strong>Cliente</strong> para escolher o serviço, o barbeiro e o horário exato,
+            ou entre como <strong>Barbeiro</strong> para gerenciar a agenda e os atendimentos do dia.
+          </p>
+          <div class="hero-cta">
+            <a href="/cadastro.html?perfil=cliente" id="heroAgendarBtn" class="btn btn-primary">Agendar Horário</a>
+            <a href="/login.html" class="btn btn-outline">Entrar na Minha Conta</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong id="statServicos">—</strong>
+              <span>Serviços disponíveis</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statBarbeiros">—</strong>
+              <span>Barbeiros especialistas</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statProdutos">—</strong>
+              <span>Produtos em estoque</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-header">
+            <h3>Horário &amp; Atendimento</h3>
+            <span class="status-pill">Aberto Hoje</span>
+          </div>
+          <ul class="info-list">
+            <li><span>Segunda a Sexta</span><strong>09:00 – 20:00</strong></li>
+            <li><span>Sábado</span><strong>08:30 – 18:00</strong></li>
+            <li><span>Domingo</span><strong>Fechado</strong></li>
+            <li><span>Reserva Online</span><strong>Escolha dia e hora</strong></li>
+            <li><span>Pagamentos</span><strong>Pix, Cartão &amp; Dinheiro</strong></li>
+          </ul>
+          <a href="/cadastro.html?perfil=cliente" id="cardReservaBtn" class="btn btn-gold" style="width: 100%;">
+            Criar Conta e Agendar
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Cardápio de Serviços</span>
+            <h2>Nossos Serviços</h2>
+          </div>
+          <p class="section-desc">
+            Clique em <strong>Agendar</strong> em qualquer serviço para entrar na sua conta já com ele selecionado.
+          </p>
+        </div>
+        <div class="cards-grid" id="servicosGrid">
+          <p class="loading-state">Carregando serviços...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-beige" id="barbeiros">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Equipe Especializada</span>
+            <h2>Nossos Barbeiros</h2>
+          </div>
+          <p class="section-desc">
+            Escolha seu barbeiro favorito e confira os horários livres em tempo real no sistema.
+          </p>
+        </div>
+        <div class="cards-grid" id="barbeirosGrid">
+          <p class="loading-state">Carregando barbeiros...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="produtos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Cuidados Masculinos</span>
+            <h2>Produtos da Barbearia</h2>
+          </div>
+          <div class="filter-bar" id="produtoFiltros">
+            <button class="filter-btn active" data-categoria="todas" type="button">Todos</button>
+          </div>
+        </div>
+        <div class="cards-grid" id="produtosGrid">
+          <p class="loading-state">Carregando produtos...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-beige" id="acesso">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Acesso ao Sistema</span>
+            <h2>Escolha Como Deseja Entrar</h2>
+          </div>
+          <p class="section-desc">
+            Escolha se deseja entrar como cliente para agendar ou acessar o painel da equipe.
+          </p>
+        </div>
+
+        <div class="roles-grid">
+          <article class="role-card">
+            <div>
+              <span class="section-eyebrow">Para Clientes</span>
+              <h3>Sou Cliente</h3>
+              <p class="card-desc" style="margin: 10px 0 14px;">
+                Crie sua conta ou faça login para marcar seu horário sem filas.
+              </p>
+              <ul>
+                <li>✓ Escolher serviço, barbeiro, data e horário livre</li>
+                <li>✓ Visualizar histórico e cancelar agendamentos</li>
+                <li>✓ Atualizar telefone e preferências de corte</li>
+              </ul>
+            </div>
+            <div class="role-actions">
+              <a href="/cadastro.html?perfil=cliente" class="btn btn-primary">Criar Conta de Cliente</a>
+              <a href="/login.html?perfil=cliente" class="btn btn-outline">Entrar como Cliente</a>
+            </div>
+          </article>
+
+          <article class="role-card">
+            <div>
+              <span class="section-eyebrow">Para Equipe</span>
+              <h3>Sou Barbeiro / Admin</h3>
+              <p class="card-desc" style="margin: 10px 0 14px;">
+                Acesse o painel de gestão completo conectado ao MySQL.
+              </p>
+              <ul>
+                <li>✓ Dashboard com agendamentos e faturamento</li>
+                <li>✓ CRUD completo de agendamentos, clientes e serviços</li>
+                <li>✓ Controle de produtos, estoque e pagamentos</li>
+              </ul>
+            </div>
+            <div class="role-actions">
+              <a href="/cadastro.html?perfil=barbeiro" class="btn btn-gold">Cadastrar como Barbeiro</a>
+              <a href="/login.html?perfil=barbeiro" class="btn btn-outline">Entrar no Painel</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--espresso);">Barbearia Clássica</strong> — Tradição, estilo e atendimento com hora marcada.
+      </div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+        <a href="/login.html">Entrar</a>
+        <a href="/cadastro.html">Criar Conta</a>
+        <a href="/cliente.html">Portal do Cliente</a>
+        <a href="/admin.html">Painel Barbeiro/Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.js"></script>
+</body>
+</html>

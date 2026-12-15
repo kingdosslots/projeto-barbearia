@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar | Barbearia Clássica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page" data-auth-mode="login">
+  <header class="auth-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="/" class="brand">
+        <span class="brand-icon">✂</span>
+        <span class="brand-text">
+          <span class="brand-name">Barbearia Clássica</span>
+          <span class="brand-sub">Navalha &amp; Estilo</span>
+        </span>
+      </a>
+      <a href="/" class="btn btn-outline btn-sm">← Voltar ao site</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Entrar na Conta</h1>
+      <p class="auth-sub">Escolha seu perfil abaixo e faça login para acessar o sistema.</p>
+
+      <div class="profile-selector" id="profileSelector">
+        <button type="button" class="profile-option active" data-perfil="cliente">
+          <strong>Sou Cliente</strong>
+          <span>Agendar corte e ver horários</span>
+        </button>
+        <button type="button" class="profile-option" data-perfil="barbeiro">
+          <strong>Sou Barbeiro / Admin</strong>
+          <span>Gerenciar agenda e sistema</span>
+        </button>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" placeholder="seu@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="senha">Senha *</label>
+          <input type="password" id="senha" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="btnSubmit" style="width:100%; margin-top:4px;">
+          Entrar
+        </button>
+        <div id="authErro"></div>
+      </form>
+
+      <div class="demo-box">
+        <strong>Contas de demonstração prontas:</strong>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="preencherDemo('cliente', 'joao@email.com', '123456')">Cliente Demo (João)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="preencherDemo('barbeiro', 'carlos@barbearia.com', '123456')">Barbeiro (Carlos)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="preencherDemo('barbeiro', 'admin@barbearia.com', '123456')">Admin Geral</button>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+        Ainda não tem conta? <a href="/cadastro.html" style="color: var(--gold-hover); font-weight: 600;">Criar conta agora</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

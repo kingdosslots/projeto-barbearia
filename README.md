@@ -52,3 +52,51 @@
   ```bash
   node inserir.js
   ```
+
+---
+
+## Site Completo e API REST (Express + MySQL)
+
+Além dos scripts de terminal acima, o projeto inclui um servidor HTTP em Node.js (`server.js`) que expõe uma API REST e serve o site público e o painel administrativo.
+
+### Como iniciar o servidor Web + API
+
+1. Certifique-se de que o servidor MySQL/MariaDB está ativo na porta `3306` com o banco `barbearia_db` criado (`banco.sql`).
+2. Na pasta do projeto, execute:
+   ```bash
+   npm start
+   ```
+3. Acesse no navegador:
+   - **Site Público (Vitrine e acesso):** `http://localhost:3000`
+   - **Tela de Login (Cliente ou Barbeiro/Admin):** `http://localhost:3000/login.html`
+   - **Tela de Cadastro (Criar Conta Cliente ou Barbeiro):** `http://localhost:3000/cadastro.html`
+   - **Portal do Cliente (Escolher serviço, barbeiro, data e horário):** `http://localhost:3000/cliente.html`
+     - Cliente demo: `joao@email.com` / `123456`
+   - **Painel Administrativo / Barbeiro (CRUD completo):** `http://localhost:3000/admin.html`
+     - Admin padrão (`banco.sql`): `admin@barbearia.com` / `123456`
+     - Barbeiro padrão (`banco.sql`): `carlos@barbearia.com` / `123456`
+
+### Endpoints da API
+
+| Rota | Acesso | Descrição |
+| :--- | :--- | :--- |
+| `GET /api/health` | Público | Verifica conexão com o banco `barbearia_db` |
+| `POST /api/auth/register` | Público | Cria conta de `cliente` ou `barbeiro` |
+| `POST /api/auth/login` | Público | Autentica usuário (`cliente` ou `barbeiro`) e retorna token Bearer |
+| `GET /api/auth/me` | Autenticado | Retorna dados do usuário logado |
+| `POST /api/auth/logout` | Autenticado | Encerra a sessão atual |
+| `GET /api/agendamentos/horarios-ocupados` | Público | Lista horários já reservados para barbeiro/data |
+| `GET /api/cliente/agendamentos` / `POST` / `PATCH /:id/cancelar` | Cliente | Portal do cliente (marcar, listar e cancelar) |
+| `GET / PUT /api/cliente/perfil` | Cliente | Consulta e atualiza dados do cliente |
+| `GET /api/dashboard` | Barbeiro / Admin | KPIs e próximos agendamentos |
+| `GET /api/servicos` / `GET /api/servicos/:id` | Público | Lista ou busca serviços |
+| `POST / PUT / DELETE /api/servicos` | Barbeiro / Admin | Cria, edita ou exclui serviços |
+| `GET /api/produtos` / `GET /api/produtos/:id` | Público | Lista ou busca produtos (filtro `?categoria=`) |
+| `POST / PUT / DELETE /api/produtos` | Barbeiro / Admin | Cria, edita ou exclui produtos |
+| `GET /api/funcionarios` | Público | Lista barbeiros (sem expor senhas) |
+| `POST / PUT / DELETE /api/funcionarios` | Admin | Cadastra, edita ou exclui barbeiro e usuário |
+| `POST /api/agendamentos/publico` | Público | Cria cliente (se novo) e agendamento rápido |
+| `GET / POST / PUT / PATCH / DELETE /api/agendamentos` | Barbeiro / Admin | CRUD completo de agendamentos com JOIN |
+| `GET / POST / PUT / DELETE /api/clientes` | Barbeiro / Admin | CRUD completo de clientes |
+| `GET / POST / PUT / DELETE /api/pagamentos` | Barbeiro / Admin | CRUD completo de pagamentos |
+

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Barbeiro &amp; Admin | Barbearia Clássica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <section id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <h1>Painel do Barbeiro</h1>
+      <p class="login-sub">Entre com seu usuário cadastrado no banco <code style="color: var(--gold-hover);">barbearia_db</code>.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" placeholder="admin@barbearia.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginSenha">Senha</label>
+          <input type="password" id="loginSenha" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="btnLogin" style="width: 100%; margin-top: 6px;">
+          Entrar no Painel
+        </button>
+        <div id="loginErro" style="margin-top: 12px; color: var(--danger); font-size: 0.86rem;"></div>
+      </form>
+      <div class="demo-hint">
+        <strong>Acesso de demonstração:</strong><br />
+        Admin: <code>admin@barbearia.com</code> / <code>123456</code><br />
+        Barbeiro: <code>carlos@barbearia.com</code> / <code>123456</code>
+      </div>
+      <div style="margin-top: 16px; display: flex; justify-content: space-between; font-size: 0.86rem;">
+        <a href="/cadastro.html?perfil=barbeiro" style="color: var(--gold-hover); font-weight: 600;">Criar conta de Barbeiro</a>
+        <a href="/" style="color: var(--text-muted);">← Voltar ao site</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="appView" class="admin-layout hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <h2>Barbearia Clássica</h2>
+          <span>Painel Barbeiro &amp; Admin</span>
+        </div>
+        <nav class="nav-menu" id="sidebarNav">
+          <button class="nav-item active" data-tab="dashboard" type="button">Dashboard</button>
+          <button class="nav-item" data-tab="agendamentos" type="button">Agendamentos</button>
+          <button class="nav-item" data-tab="clientes" type="button">Clientes</button>
+          <button class="nav-item" data-tab="servicos" type="button">Serviços</button>
+          <button class="nav-item" data-tab="produtos" type="button">Produtos</button>
+          <button class="nav-item" data-tab="funcionarios" type="button">Funcionários</button>
+          <button class="nav-item" data-tab="pagamentos" type="button">Pagamentos</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <strong id="userNome">—</strong>
+          <span id="userTipo">—</span>
+        </div>
+        <a href="/" class="btn btn-outline btn-sm">Ver Site Público</a>
+        <button id="btnLogout" class="btn btn-danger btn-sm" type="button">Sair</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div id="topbarActions"></div>
+      </div>
+
+      <div id="tabContent"></div>
+    </main>
+  </section>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Formulário</h3>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
